@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FLAMES Game 🔥</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ff6a00, #ee0979);
+            color: white;
+            text-align: center;
+            padding: 50px;
+        }
+
+        .container {
+            background: rgba(0,0,0,0.3);
+            padding: 30px;
+            border-radius: 15px;
+            width: 350px;
+            margin: auto;
+        }
+
+        input {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            background: #fff;
+            color: #ee0979;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔥 FLAMES Game</h1>
+
+    <input type="text" id="name1" placeholder="Enter Your Name">
+    <input type="text" id="name2" placeholder="Enter Partner Name">
+    <br>
+    <button onclick="calculateFlames()">Check Result</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function calculateFlames() {
+    let name1 = document.getElementById("name1").value.toLowerCase().replace(/\s/g, '');
+    let name2 = document.getElementById("name2").value.toLowerCase().replace(/\s/g, '');
+
+    if (name1 === "" || name2 === "") {
+        alert("Please enter both names!");
+        return;
+    }
+
+    let arr1 = name1.split('');
+    let arr2 = name2.split('');
+
+    // Remove common letters
+    for (let i = 0; i < arr1.length; i++) {
+        for (let j = 0; j < arr2.length; j++) {
+            if (arr1[i] === arr2[j]) {
+                arr1[i] = arr2[j] = '';
+                break;
+            }
+        }
+    }
+
+    let count = (arr1.join('') + arr2.join('')).length;
+
+    let flames = ['F', 'L', 'A', 'M', 'E', 'S'];
+
+    let index = 0;
+
+    while (flames.length > 1) {
+        index = (index + count - 1) % flames.length;
+        flames.splice(index, 1);
+    }
+
+    let resultMap = {
+        F: "Friends 🤝",
+        L: "Love ❤️",
+        A: "Affection 😍",
+        M: "Marriage 💍",
+        E: "Enemy 😡",
+        S: "Siblings 👨‍👩‍👧"
+    };
+
+    document.getElementById("result").innerText =
+        "Result: " + resultMap[flames[0]];
+}
+</script>
+
+</body>
+</html>
